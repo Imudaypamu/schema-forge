@@ -1,0 +1,45 @@
+{
+  "data": [
+    {
+      "orderId": 100231,
+      "customer": { "id": "C-881", "email": "maya@example.com", "tier": "gold" },
+      "orderDate": "2024-06-01",
+      "createdAt": "2024-06-01T10:15:22Z",
+      "total": 129.99,
+      "currency": "USD",
+      "isGift": false,
+      "items": [
+        { "sku": "SKU-1", "qty": 2, "unitPrice": 39.5 },
+        { "sku": "SKU-7", "qty": 1, "unitPrice": 50.99 }
+      ],
+      "tags": ["promo", "mobile"],
+      "shipping": { "method": "express", "address": { "city": "Seattle", "zip": "98101", "country": "US" } }
+    },
+    {
+      "orderId": 100232,
+      "customer": { "id": "C-112", "email": null, "tier": "silver" },
+      "orderDate": "2024-06-01",
+      "createdAt": "2024-06-01T11:02:09Z",
+      "total": 48,
+      "currency": "EUR",
+      "isGift": true,
+      "giftMessage": "Happy birthday!",
+      "items": [{ "sku": "SKU-3", "qty": 4, "unitPrice": 12 }],
+      "tags": [],
+      "shipping": { "method": "standard", "address": { "city": "Berlin", "zip": "10115", "country": "DE" } }
+    },
+    {
+      "orderId": 3000000001,
+      "customer": { "id": "C-940", "email": "li@example.com", "tier": "bronze" },
+      "orderDate": "2024-06-02",
+      "createdAt": "2024-06-02T08:44:51Z",
+      "total": 15.5,
+      "currency": "USD",
+      "isGift": false,
+      "items": [{ "sku": "SKU-9", "qty": 1, "unitPrice": 15.5, "discount": 0.1 }],
+      "tags": ["web"],
+      "shipping": null
+    }
+  ],
+  "nextToken": "eyJwYWdlIjoyfQ=="
+}

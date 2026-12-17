@@ -1,0 +1,62 @@
+{
+  "name": "schema-forge",
+  "displayName": "Schema Forge",
+  "description": "Infer schemas from JSON, JSON Lines and CSV samples and generate PySpark StructType, Spark/Athena/Glue/Redshift DDL, JSON Schema, Avro, Pydantic, TypeScript and Scala, with data-lake readiness checks and schema drift detection.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#3b1f7a", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/schema-forge.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/schema-forge/issues" },
+  "homepage": "https://github.com/Imudaypamu/schema-forge#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Data Science", "Snippets", "Visualization", "Other"],
+  "keywords": ["schema", "pyspark", "structtype", "athena", "glue", "redshift", "json schema", "avro", "pydantic", "ddl", "data lake", "schema drift"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "schemaForge.open", "title": "Open Schema Forge", "category": "Schema Forge", "icon": "$(symbol-structure)" },
+      { "command": "schemaForge.fromEditor", "title": "Infer Schema from Editor / Selection", "category": "Schema Forge", "icon": "$(symbol-structure)" },
+      { "command": "schemaForge.fromFile", "title": "Infer Schema from File", "category": "Schema Forge" },
+      { "command": "schemaForge.quickGenerate", "title": "Quick Generate Schema Code…", "category": "Schema Forge" },
+      { "command": "schemaForge.compare", "title": "Compare Schemas (Drift Check)", "category": "Schema Forge" },
+      { "command": "schemaForge.openSample", "title": "Open Sample", "category": "Schema Forge" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "schemaForge.fromEditor", "when": "resourceExtname == .json || resourceExtname == .jsonl || resourceExtname == .ndjson || resourceExtname == .csv", "group": "navigation" }
+      ],
+      "editor/context": [
+        { "command": "schemaForge.fromEditor", "when": "editorHasSelection", "group": "z_schema@1" },
+        { "command": "schemaForge.quickGenerate", "when": "editorLangId == json || editorLangId == jsonl || editorLangId == csv || editorHasSelection", "group": "z_schema@2" }
+      ],
+      "explorer/context": [
+        { "command": "schemaForge.fromFile", "when": "resourceExtname =~ /\\.(json|jsonl|ndjson|csv|tsv)$/", "group": "z_schema@1" },
+        { "command": "schemaForge.quickGenerate", "when": "resourceExtname =~ /\\.(json|jsonl|ndjson|csv|tsv)$/", "group": "z_schema@2" },
+        { "command": "schemaForge.compare", "when": "listMultiSelection && resourceExtname =~ /\\.(json|jsonl|ndjson|csv|tsv)$/", "group": "z_schema@3" }
+      ],
+      "commandPalette": [
+        { "command": "schemaForge.fromFile", "when": "false" }
+      ]
+    },
+    "keybindings": [
+      { "command": "schemaForge.quickGenerate", "key": "ctrl+alt+s", "mac": "cmd+alt+s", "when": "editorTextFocus" }
+    ],
+    "configuration": {
+      "title": "Schema Forge",
+      "properties": {
+        "schemaForge.defaultTarget": { "type": "string", "default": "pyspark", "enum": ["pyspark", "sparkddl", "athena", "glue", "redshift", "jsonschema", "pydantic", "dataclass", "typescript", "avro", "scala"], "description": "Generator shown first in the dashboard and quick pick." },
+        "schemaForge.defaultFormat": { "type": "string", "default": "parquet", "enum": ["parquet", "iceberg", "json", "csv"], "description": "Storage format used in generated DDL." },
+        "schemaForge.naming": { "type": "string", "default": "keep", "enum": ["keep", "snake"], "description": "Keep source field names or convert to snake_case." },
+        "schemaForge.defaultDatabase": { "type": "string", "default": "analytics", "description": "Database / schema name used in generated DDL." },
+        "schemaForge.defaultLocation": { "type": "string", "default": "s3://my-data-lake/raw/my_table/", "description": "S3 location used in generated DDL." },
+        "schemaForge.maxRecords": { "type": "number", "default": 5000, "minimum": 1, "description": "Maximum records sampled for inference." },
+        "schemaForge.maxInputMB": { "type": "number", "default": 20, "description": "Maximum input size in MB." },
+        "schemaForge.detectDates": { "type": "boolean", "default": true, "description": "Detect ISO date and timestamp strings." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}

@@ -1,0 +1,36 @@
+/* Schema Forge: dashboard-specific styles */
+.opts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; }
+.opts .wide { grid-column: span 2; }
+.opts .input, .opts select.input { width: 100%; }
+
+.tree { font-size: 12.5px; max-height: 620px; overflow: auto; padding-right: 4px; }
+.tree-row { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 6px; min-height: 26px; }
+.tree-row:hover { background: var(--surface-2); }
+.tree-row.sel { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.tree-row .caret { width: 14px; flex: none; text-align: center; color: var(--ink-3); cursor: pointer; user-select: none; font-size: 10px; }
+.tree-row .name { font-family: var(--mono); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tree-row .opt { color: var(--ink-3); font-family: var(--mono); }
+.tree-row .pres { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 11px; flex: none; }
+.tree-row .pres .track { width: 46px; height: 5px; border-radius: 3px; background: var(--surface-2); position: relative; overflow: hidden; }
+.tree-row .pres .track i { position: absolute; inset: 0 auto 0 0; background: var(--s1); border-radius: 3px; }
+.tree-children.collapsed { display: none; }
+
+.tpill { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 11px; font-weight: 600; border-radius: 6px; padding: 1px 7px; white-space: nowrap;
+  background: color-mix(in srgb, var(--tc, var(--ink-3)) 14%, transparent); color: var(--ink); border: 1px solid color-mix(in srgb, var(--tc, var(--ink-3)) 45%, transparent); }
+.tpill::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--tc, var(--ink-3)); }
+
+.gen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gen-chip { font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); }
+.gen-chip:hover { color: var(--ink); background: var(--surface-2); }
+.gen-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+pre.code.gen { max-height: 560px; overflow: auto; margin-top: 12px; white-space: pre; }
+.tok-k { color: var(--s7); font-weight: 600; }
+.tok-s { color: var(--s6); }
+.tok-c { color: var(--ink-3); font-style: italic; }
+.tok-t { color: var(--s1); }
+.tok-n { color: var(--s2); }
+
+.drift-inputs { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) { .drift-inputs { grid-template-columns: 1fr; } }
+.kind { font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.arrow-chg { color: var(--ink-3); margin: 0 6px; }

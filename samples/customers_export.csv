@@ -1,0 +1,7 @@
+customer_id,full name,email,signup_date,last_login,lifetime_value,orders,is_active,country,referral code
+1001,Maya Chen,maya@example.com,2021-03-14,2024-06-01 09:12:44,1290.55,18,true,US,
+1002,Liam Ortiz,liam@example.com,2022-11-02,2024-05-28 18:01:09,310.00,4,true,MX,FRIEND10
+1003,Aisha Khan,,2020-07-21,,0,0,false,IN,
+1004,Jonas Berg,jonas@example.com,2023-01-09,2024-06-02 07:45:00,88.9,1,true,SE,
+1005,Sofia Rossi,sofia@example.com,2019-05-30,2024-04-17 21:33:12,4520.75,61,true,IT,VIP
+1006,Kenji Sato,kenji@example.com,2024-02-11,2024-06-01 12:00:00,45,1,true,JP,N/A
