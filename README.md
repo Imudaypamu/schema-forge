@@ -1,5 +1,7 @@
 # ⚒ Schema Forge
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/schema-forge](https://github.com/Imudaypamu/schema-forge)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 
 **Paste a JSON, JSON Lines or CSV sample and get production-ready schemas for your data lake.** Schema Forge merges every record into one nullable-aware schema and generates code for 11 targets: PySpark, Spark SQL, Athena, Glue, Redshift, JSON Schema, Avro, Pydantic, dataclasses, TypeScript and Scala. It also flags names and types that will hurt you in Athena or Glue, and compares two samples to catch breaking schema drift.
@@ -115,5 +117,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/schema-forge](https://github.com/Imudaypamu/schema-forge)
 <!-- common:end -->
